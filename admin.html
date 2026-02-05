@@ -1,0 +1,23 @@
+<h2>All Orders</h2>
+<ul id="orders"></ul>
+
+<script>
+fetch("https://kqprvkxpeuprlcpduzzv.supabase.co/rest/v1/orders?select=*", {
+  headers: {
+    "apikey": "YOUR_SUPABASE_ANON_KEY",
+    "Authorization": "Bearer YOUR_SUPABASE_ANON_KEY"
+  }
+})
+.then(res => res.json())
+.then(data => {
+  const list = document.getElementById("orders");
+  data.forEach(order => {
+    list.innerHTML += `
+      <li>
+        <b>${order.name}</b> (${order.mobile})<br>
+        Items: ${order.items}<br>
+        Total: ₹${order.total}
+      </li><hr>`;
+  });
+});
+</script>
